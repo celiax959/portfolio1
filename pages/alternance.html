@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alternance chez Nelis - Célia Popelin</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../ressources/img/c.jpg">
+    <link rel="stylesheet" href="../ressources/css/style.css">
+
+    <!-- Style TEMPORAIRE pour repérer les zones à compléter.
+         Supprime ce bloc <style> quand tout est rempli. -->
+    <style>
+        .a-completer {
+            background: #fff3b0;
+            border: 1px dashed #e0a800;
+            border-radius: 4px;
+            padding: 2px 6px;
+            color: #6b5200;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="../index.html">Célia Popelin<span class="logo-cursor">_</span></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html#about">À propos</a></li>
+                <li><a href="../index.html#parcours">Parcours</a></li>
+                <li><a href="../index.html#projects">Projets</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+                <li><a href="competencesBUT3.html">Portfolio d'apprentissage</a></li>
+                <li><a href="../ressources/fichier/CV_POPELIN_CELIA.pdf" class="nav-cv" download>Mon CV ↓</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="project-detail">
+    <section class="project-header">
+        <div class="container">
+            <h1>Alternance chez Nelis — Développement du CRM</h1>
+            <p>Développement et amélioration d'un logiciel CRM français tout-en-un</p>
+        </div>
+    </section>
+
+    <section class="project-content-detail">
+        <div class="container">
+
+            <!-- ============ EN BREF ============ -->
+            <h2>En bref</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Période</h3>
+                    <p>Depuis le 28 septembre 2026, alternance de BUT 3</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Rythme</h3>
+                    <p>2 semaines en entreprise / 2 semaines à l'IUT, puis 100 % en entreprise à partir de mi-avril</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Équipe</h3>
+                    <p>Une petite structure : 3 développeurs, une chargée RH, une commerciale et le dirigeant</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Mon rôle</h3>
+                    <p>Développeuse en alternance sur le CRM Nelis</p>
+                </div>
+            </div>
+
+            <!-- ============ ENTREPRISE ============ -->
+            <h2>L'entreprise</h2>
+            <p><strong>Nelis</strong> est un éditeur français de logiciels qui développe un <strong>CRM</strong> (logiciel de gestion de la relation client) tout-en-un, conçu et hébergé en France et présenté comme un « CRM éthique ». Il regroupe la gestion des contacts et des relations, la segmentation, l'emailing, la gestion d'événements, le suivi des opportunités et des ventes, et des statistiques. Il est aussi disponible en application mobile.</p>
+            <p>L'entreprise existe depuis près de 20 ans et publie des mises à jour chaque semaine. Ses clients sont des associations, des entreprises, des agences ou des cabinets de conseil. C'est une petite équipe, ce qui me permet de voir de près tout le cycle de vie du produit, du besoin du client jusqu'à la mise en production.</p>
+
+            <!-- ============ MISSION ============ -->
+            <h2>Ma mission</h2>
+            <p>Je participe au développement et à l'amélioration du CRM en traitant des tickets de différents types : corrections de bugs, nouvelles fonctionnalités, refactoring pour moderniser le code et le site, ou encore modifications de traductions.</p>
+            <p>Ces tickets permettent de corriger les problèmes rencontrés par les clients, de faire évoluer le logiciel selon leurs besoins et de rendre un code ancien plus facile à maintenir.</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Corrections de bugs</h3>
+                    <p>Analyse et résolution des problèmes signalés par les utilisateurs</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Nouvelles fonctionnalités</h3>
+                    <p>Développement d'évolutions demandées pour le CRM</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Refactoring</h3>
+                    <p>Modernisation du code legacy et du site</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Traductions</h3>
+                    <p>Mise à jour des textes de l'interface</p>
+                </div>
+            </div>
+
+            <!-- ============ MÉTHODE ============ -->
+            <h2>Méthode de travail</h2>
+            <ul>
+                <li><strong>Organisation agile :</strong> le travail est découpé en sprints de 2 à 3 semaines, et les tâches sont suivies dans un système de tickets.</li>
+                <li><strong>Versionnage :</strong> sur GitLab, le dépôt est organisé en trois branches principales (prod, développement et main). Chaque développeur travaille sur sa propre branche, puis la fusionne dans la branche de développement.</li>
+                <li><strong>Revue de code :</strong> tout le monde relit le code de tout le monde, y compris celui du lead dev. Seul le lead dev valide la fusion (merge), ce qui garantit un contrôle de la qualité avant chaque intégration.</li>
+                <li><strong>Lien avec les clients :</strong> les utilisateurs signalent leurs problèmes sur la plateforme de support. L'équipe reçoit l'alerte, puis l'équipe de relation client transforme la demande en ticket lorsqu'il s'agit d'un problème technique.</li>
+            </ul>
+
+            <!-- ============ RÉALISATIONS ============ -->
+            <h2>Réalisation principale : refonte de l'espace administrateur</h2>
+            <p>L'espace administrateur et le tableau de configuration du CRM reposaient sur un ancien code legacy, écrit avec le framework maison. Nous avons refait l'architecture de ce code avec Symfony, puis nous l'avons rattaché au CRM actuel pour que l'ensemble fonctionne de manière unifiée.</p>
+
+            <!-- ============ TECHNOLOGIES ============ -->
+            <h2>Technologies utilisées</h2>
+            <div class="technologies-used">
+                <div class="tech-item">
+                    <span class="tech-icon">🖥️</span>
+                    <div>
+                        <strong>Backend</strong>
+                        <p>PHP, Symfony, et une partie legacy écrite avec un ancien framework maison</p>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">🎨</span>
+                    <div>
+                        <strong>Frontend</strong>
+                        <p>Bootstrap</p>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">🗄️</span>
+                    <div>
+                        <strong>Base de données</strong>
+                        <p>MySQL</p>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">⚙️</span>
+                    <div>
+                        <strong>Outils</strong>
+                        <p>Docker, GitLab, VS Code, système de tickets</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ DÉFIS ============ -->
+            <h2>Défis techniques relevés</h2>
+            <ul>
+                <li><strong>Travailler avec du code legacy :</strong> le CRM mélange du code Symfony récent et un ancien framework maison. Pour s'y retrouver, il faut bien chercher dans le code et ne pas hésiter à utiliser les outils de développement à disposition.</li>
+            </ul>
+
+            <!-- ============ COMPÉTENCES ============ -->
+            <h2>Compétences développées</h2>
+            <div class="skills-developed">
+                <div class="skill-category">
+                    <h3>Développement</h3>
+                    <p>PHP, Symfony, MySQL, Bootstrap, refonte d'une architecture legacy</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Qualité et maintenance</h3>
+                    <p>Revue de code croisée, maintenance d'un code legacy, workflow Git en équipe</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Méthodologie & collaboration</h3>
+                    <p>Agile en sprints, gestion par tickets, travail dans une petite équipe pluridisciplinaire</p>
+                </div>
+            </div>
+
+            <h2>Lien avec les compétences du BUT</h2>
+            <ul>
+                <li><strong>AC31.02, faire évoluer une application existante :</strong> résolution de tickets sur un CRM en production, et refonte de l'espace administrateur legacy pour l'intégrer au CRM actuel</li>
+                <li><strong>AC31.01, choisir et implémenter les architectures adaptées :</strong> nouvelle architecture du code de l'espace administrateur avec Symfony</li>
+                <li><strong>AC32.02, analyser le comportement d'un code existant :</strong> recherche dans un code mêlant legacy et Symfony, à l'aide des outils de développement, pour comprendre et corriger les bugs</li>
+                <li><strong>AC36.04, accompagner le management de projet :</strong> participation aux sprints, au traitement des tickets et à la revue de code croisée</li>
+            </ul>
+
+            <!-- ============ BILAN ============ -->
+            <h2>Ce que cette alternance m'apporte</h2>
+            <ul>
+                <li><strong>Sur le plan technique :</strong> j'apprends à travailler sur un logiciel en production utilisé par de vrais clients, ce qui m'oblige à comprendre un code existant avant de le modifier et à faire attention à ne rien casser.</li>
+                <li><strong>Sur le plan professionnel :</strong> après une grande entreprise comme EDF, je découvre une petite équipe où chacun a un rôle visible. Les échanges sont plus directs, et je vois tout le parcours d'une demande, du signalement du client jusqu'à la correction.</li>
+                <li><strong>Pour mon projet :</strong> la refonte de l'espace administrateur m'a fait réfléchir à l'architecture d'une application, un aspect que je veux approfondir en école d'ingénieurs.</li>
+            </ul>
+
+            <div class="project-links">
+                <a href="../index.html#projects" class="btn">Retour aux projets</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Célia Popelin - Tous droits réservés</p>
+        <ul class="social-links">
+            <li><a href="https://www.linkedin.com/in/c%C3%A9lia-popelin-b0a38b31a/" target="_blank">LinkedIn</a></li>
+            <li><a href="https://github.com/celiax959" target="_blank">GitHub </a></li>
+        </ul>
+    </div>
+</footer>
+</body>
+</html>

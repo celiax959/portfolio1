@@ -625,6 +625,23 @@ p {
     transform: scale(1.08);
 }
 
+/* Cartes avec un logo : on affiche le logo en entier, centré sur fond blanc */
+.project-image.logo-img {
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.project-image.logo-img img {
+    object-fit: contain;
+}
+
+.project-card:hover .project-image.logo-img img {
+    transform: scale(1.04);   /* zoom plus léger pour ne pas couper le logo */
+}
+
 .project-content {
     padding: 20px;
     display: flex;
