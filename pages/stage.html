@@ -29,43 +29,116 @@
     <section class="project-header">
         <div class="container">
             <h1>Stage chez EDF — Portail opérateur DeployIT</h1>
-            <p>Modernisation et automatisation du processus de masterisation d'un poste de travail</p>
+            <p>Modernisation et automatisation du processus de masterisation des postes de travail</p>
         </div>
     </section>
 
     <section class="project-content-detail">
         <div class="container">
-            <h2>Description du projet</h2>
-            <p>Stage de 3 mois réalisé au sein de la direction Informatique et Télécoms d'EDF, dans une équipe chargée de préparer, déployer et administrer les postes de travail du groupe. Le processus de masterisation reposait alors sur un enchaînement d'outils manuels, avec une double saisie d'informations source d'erreurs et aucune traçabilité centralisée des déploiements.</p>
-            <p>Face à l'obsolescence programmée de l'infrastructure existante, un projet de modernisation a été lancé pour automatiser ce processus via des playbooks Ansible. L'outil définitif étant encore en développement, ma mission a consisté à concevoir un <strong>portail opérateur</strong> : une interface indépendante permettant à l'équipe de tester et de valider ces automatisations avant leur mise en production, sans attendre la livraison de l'outil cible.</p>
 
+            <!-- ============ EN BREF ============ -->
+            <h2>En bref</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Période</h3>
+                    <p>Du 11 mai au 31 juillet 2026 (3 mois), stage de fin de BUT 2</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Entreprise</h3>
+                    <p>EDF, direction DIGIT (Opérations Groupe IT), groupe Poste de Travail</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Équipe</h3>
+                    <p>Projet DeployIT, environ 20 personnes, suivi quotidien par mon tuteur</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Mon rôle</h3>
+                    <p>Seule développeuse du Portail opérateur, et participation aux automatisations Ansible</p>
+                </div>
+            </div>
+
+            <!-- ============ CONTEXTE ============ -->
+            <h2>Description du projet</h2>
+            <p>Au sein d'EDF, le groupe Poste de Travail prépare, déploie et administre les postes informatiques des
+                collaborateurs du groupe. Le processus de masterisation reposait jusque-là sur plusieurs outils
+                historiques (WebADN, EasyPIT) avec de nombreuses interventions manuelles. Une partie de cette
+                infrastructure repose sur des serveurs Windows Server 2012, dont le support prend fin en octobre 2026.
+                De plus, certains outils indispensables appartiennent à l'infogérant et non à EDF.</p>
+            <p>Le projet <strong>DeployIT</strong> vise à moderniser ce processus : la demande de poste faite sur Itzmi
+                (ServiceNow) génère une fiche de déploiement, que la plateforme d'automatisation <strong>Clark</strong>
+                (basée sur Ansible) exploite pour installer automatiquement le poste via MECM.</p>
+            <p>L'interface officielle du projet, <strong>KIOSK</strong>, développée par un prestataire, avait pris du
+                retard. Ma mission a donc consisté à concevoir un <strong>portail opérateur</strong> indépendant, qui
+                permet à l'équipe de tester et de valider les automatisations sans attendre KIOSK. Il sert aussi
+                d'interface de secours si KIOSK devient indisponible.</p>
+
+            <!-- ============ MÉTHODE ============ -->
+            <h2>Méthode de travail</h2>
+            <ul>
+                <li><strong>Agile Scrum :</strong> un point quotidien chaque matin avec mon tuteur (tâches de la veille,
+                    objectifs du jour, difficultés), et des réunions hebdomadaires de suivi avec l'équipe projet
+                </li>
+                <li><strong>Autonomie :</strong> mon tuteur me confiait une tâche principale, que je découpais et
+                    organisais moi-même en sous-tâches
+                </li>
+                <li><strong>Conception avant développement :</strong> maquette de l'interface sur Figma, puis diagramme
+                    de séquence du scénario « déclencher un déploiement », validés avec l'équipe avant de coder
+                </li>
+                <li><strong>Versionnage :</strong> GitLab, sur une branche personnelle, avec des évolutions validées à
+                    l'oral lors des points quotidiens
+                </li>
+                <li><strong>Démonstrations régulières</strong> à l'équipe, suivies d'ajustements de l'interface</li>
+                <li><strong>Cadre de sécurité :</strong> accès aux ressources internes via VPN et l'environnement
+                    NeoDesk, et respect de règles strictes de confidentialité
+                </li>
+            </ul>
+
+            <!-- ============ FONCTIONNALITÉS ============ -->
             <h2>Fonctionnalités principales</h2>
             <div class="features-grid">
                 <div class="feature-card">
                     <h3>Tableau de bord</h3>
-                    <p>Suivi des demandes de poste ouvertes et fermées en un coup d'œil</p>
+                    <p>Graphique des demandes ouvertes et fermées du groupe sur les 12 derniers mois</p>
                 </div>
                 <div class="feature-card">
                     <h3>Formulaire de demande</h3>
-                    <p>Saisie à partir d'un ticket existant ou en mode libre pour tester des scénarios</p>
+                    <p>Pré-rempli à partir d'un ticket Itzmi, ou en mode libre pour tester des scénarios</p>
                 </div>
                 <div class="feature-card">
                     <h3>Affichage conditionnel</h3>
-                    <p>Champs techniques adaptés dynamiquement selon le type de demande</p>
+                    <p>Champs techniques (GUID, adresse MAC) affichés seulement quand ils sont nécessaires</p>
                 </div>
                 <div class="feature-card">
                     <h3>Fiche de suivi</h3>
-                    <p>Génération et export PDF de la fiche de déploiement</p>
+                    <p>Génération de la fiche de déploiement, consultable et exportable en PDF</p>
                 </div>
                 <div class="feature-card">
                     <h3>Matrice du matériel</h3>
-                    <p>Référentiel des configurations matérielles disponibles</p>
+                    <p>Référentiel des types de postes et configurations disponibles</p>
                 </div>
                 <div class="feature-card">
                     <h3>Gestion des rôles</h3>
-                    <p>Trois niveaux d'accès : technicien, technicien N2, administrateur</p>
+                    <p>Connexion, trois niveaux d'accès et une vue d'administration des rôles</p>
                 </div>
             </div>
+
+            <figure class="trace">
+                <img src="../ressources/img/edf/page_accueil.png" alt="Page d'accueil du portail opérateur DeployIT">
+                <figcaption><strong>Page d'accueil du portail.</strong> Le tableau de bord affiche les demandes
+                    ouvertes et fermées du groupe sur les 12 derniers mois. J'ai développé cette page dans
+                    l'architecture MVC existante du projet.
+                </figcaption>
+            </figure>
+
+            <figure class="trace">
+                <img src="../ressources/img/edf/form.png"
+                     alt="Formulaire de demande de poste avec affichage conditionnel">
+                <figcaption><strong>Formulaire de demande de poste.</strong> Il se pré-remplit à partir d'un ticket
+                    Itzmi, grâce aux appels que j'ai reproduits en PHP avec cURL. Les champs GUID et adresse MAC
+                    n'apparaissent que lorsqu'ils sont nécessaires : c'est une proposition de ma part, qui a allégé
+                    la saisie et réduit les erreurs.
+                </figcaption>
+            </figure>
 
             <h2>Profils utilisateurs</h2>
             <div class="roles-grid">
@@ -87,10 +160,45 @@
                     <h3>Administrateur</h3>
                     <ul>
                         <li>Dispose d'une interface de secours en cas d'indisponibilité</li>
-                        <li>Supervise l'ensemble des déploiements</li>
+                        <li>Supervise l'ensemble des déploiements et gère les rôles</li>
                     </ul>
                 </div>
             </div>
+
+            <!-- ============ CONTRIBUTION ============ -->
+            <h2>Ma contribution personnelle</h2>
+            <p>J'ai conçu et développé seule le Portail opérateur DeployIT, de la maquette jusqu'aux tests, en
+                m'intégrant dans l'architecture MVC et l'environnement Docker du projet. En parallèle, j'ai demandé à
+                participer à la partie automatisation, au-delà de ma mission initiale.</p>
+            <ul>
+                <li><strong>Développement complet du portail :</strong> pages, formulaires, tableau de bord, génération
+                    de la fiche PDF, gestion des rôles et de la connexion (PHP, JavaScript, PostgreSQL)
+                </li>
+                <li><strong>Récupération des données Itzmi :</strong> analyse des échanges réseau du navigateur, puis
+                    développement de fonctions PHP avec cURL pour reproduire ces appels et exploiter les réponses JSON
+                </li>
+                <li><strong>Proposition ergonomique :</strong> j'ai suggéré l'affichage conditionnel des champs GUID et
+                    adresse MAC, ce qui a allégé les formulaires et réduit les erreurs de saisie
+                </li>
+                <li><strong>Automatisation Ansible :</strong> playbook qui copie et exécute des scripts PowerShell dans
+                    MECM (créer des équipements, modifier des propriétés, ajouter des ordinateurs à des collections)
+                </li>
+                <li><strong>Gestion des logs :</strong> rotation automatique des fichiers de logs au-delà d'une taille
+                    fixée, et purge automatique des logs de plus de six mois
+                </li>
+                <li><strong>Initiative :</strong> affichage enrichi des logs d'exécution Ansible dans l'interface, avec
+                    des couleurs (modifications en jaune, erreurs en rouge) et l'horodatage, pour faciliter le
+                    diagnostic
+                </li>
+            </ul>
+
+            <figure class="trace">
+                <img src="../ressources/img/edf/logs.png" alt="Affichage coloré des logs d'exécution Ansible">
+                <figcaption><strong>Logs d'exécution Ansible dans le portail.</strong> J'ai ajouté de ma propre
+                    initiative l'horodatage et des couleurs (modifications en jaune, erreurs en rouge). On repère
+                    ainsi tout de suite l'étape qui a échoué, ce qui accélère le diagnostic des automatisations.
+                </figcaption>
+            </figure>
 
             <h2>Technologies utilisées</h2>
             <div class="technologies-used">
@@ -98,14 +206,14 @@
                     <span class="tech-icon">🖥️</span>
                     <div>
                         <strong>Backend</strong>
-                        <p>PHP, architecture MVC, appels API REST</p>
+                        <p>PHP, architecture MVC, cURL, JSON</p>
                     </div>
                 </div>
                 <div class="tech-item">
                     <span class="tech-icon">🎨</span>
                     <div>
                         <strong>Frontend</strong>
-                        <p>HTML5, CSS3, JavaScript</p>
+                        <p>HTML5, CSS3, JavaScript, maquettage Figma</p>
                     </div>
                 </div>
                 <div class="tech-item">
@@ -118,43 +226,114 @@
                 <div class="tech-item">
                     <span class="tech-icon">⚙️</span>
                     <div>
-                        <strong>Automatisation & outils</strong>
-                        <p>Ansible Automation Platform, Docker, GitLab, maquettage Figma</p>
+                        <strong>Automatisation & environnement</strong>
+                        <p>Ansible, Clark (Ansible Automation Platform), PowerShell, MECM, Docker, WSL, GitLab,
+                            ServiceNow (Itzmi)</p>
                     </div>
                 </div>
             </div>
 
+            <!-- ============ DÉFIS ============ -->
             <h2>Défis techniques relevés</h2>
             <ul>
-                <li><strong>Données sources non documentées :</strong> face à des jeux de données internes peu exploitables, j'ai analysé les échanges réseau du navigateur puis reproduit ces appels en PHP via cURL pour adapter le portail aux données réellement disponibles</li>
-                <li><strong>Découverte d'Ansible :</strong> montée en compétence en autonomie sur les notions d'inventaires, de groupes d'hôtes et de nœuds d'exécution, via la documentation officielle et l'accompagnement de mon tuteur</li>
-                <li><strong>Conception avant développement :</strong> réalisation de maquettes Figma et validation du parcours utilisateur avec l'équipe avant toute implémentation</li>
-                <li><strong>Intégration dans un existant complexe :</strong> connexion du portail à un système de tickets et à une plateforme d'automatisation Ansible interne déjà en place</li>
+                <li><strong>Des données sans API documentée :</strong> pour récupérer les données d'Itzmi, j'ai analysé
+                    les échanges réseau du navigateur, reproduit les appels en PHP avec cURL et créé des outils de test
+                    pour vérifier les réponses JSON. Certaines données, comme les accessoires cochés dans Itzmi,
+                    renvoyaient toujours des tableaux vides. J'ai donc adapté les fonctionnalités du portail aux données
+                    réellement disponibles.
+                </li>
+                <li><strong>La découverte d'Ansible :</strong> je n'avais jamais utilisé Ansible. J'ai appris en
+                    autonomie les notions de playbooks, d'inventaires, de groupes d'hôtes, de nœuds d'exécution et de «
+                    Configuration as Code », grâce à la documentation officielle, à la documentation interne d'EDF et
+                    aux échanges avec mon tuteur.
+                </li>
+                <li><strong>L'intégration dans un existant complexe :</strong> j'ai dû comprendre comment les données
+                    circulent entre Itzmi, le portail, Clark, Ansible et MECM, et respecter l'architecture MVC déjà en
+                    place.
+                </li>
             </ul>
 
+            <!-- ============ RÉSULTATS ============ -->
             <h2>Résultats</h2>
             <ul>
                 <li>Formulaires et affichage validés par des scénarios de saisie couvrant les cas d'usage prévus</li>
-                <li>Fiabilité des données vérifiée par comparaison avec la plateforme source</li>
-                <li>Playbooks Ansible exécutés et validés en environnement de préproduction</li>
-                <li>Démonstrations régulières à l'équipe projet, avec ajustements de l'ergonomie suite aux retours</li>
+                <li>Fiabilité des données vérifiée par comparaison avec les informations affichées dans Itzmi</li>
+                <li>Playbooks Ansible exécutés et validés dans l'environnement de préproduction AD2P, et logs analysés
+                    pour confirmer le succès des tâches
+                </li>
+                <li>Démonstrations régulières à l'équipe, avec des ajustements de la lisibilité, de l'organisation des
+                    écrans et de la saisie
+                </li>
+                <li>À la fin du stage, le portail est un outil fonctionnel. Il sera d'abord utilisé en laboratoire, en
+                    parallèle du développement de KIOSK, pour tester les automatisations.
+                </li>
             </ul>
 
+            <figure class="trace">
+                <img src="../ressources/img/edf/fiche_suivi.png"
+                     alt="Fiche de suivi de déploiement générée par le portail">
+                <figcaption><strong>Fiche de suivi de déploiement.</strong> Générée par le portail à partir de la
+                    demande, elle est consultable et exportable en PDF. C'est le maillon qui relie la demande du
+                    technicien aux automatisations de Clark, ce qui montre l'intégration du portail dans la chaîne
+                    de déploiement.
+                    <span class="trace-competence">Compétences : AC31.03</span></figcaption>
+            </figure>
+
+            <!-- ============ COMPÉTENCES ============ -->
             <h2>Compétences développées</h2>
             <div class="skills-developed">
                 <div class="skill-category">
                     <h3>Développement web</h3>
-                    <p>PHP, architecture MVC, API REST, PostgreSQL</p>
+                    <p>PHP, architecture MVC, intégration d'API avec cURL et JSON, PostgreSQL</p>
                 </div>
                 <div class="skill-category">
                     <h3>Automatisation</h3>
-                    <p>Ansible, infrastructure as code, environnements de préproduction</p>
+                    <p>Ansible, Configuration as Code, PowerShell, validation en préproduction</p>
                 </div>
                 <div class="skill-category">
                     <h3>Méthodologie & collaboration</h3>
-                    <p>Agile Scrum, maquettage Figma, conduite de projet en autonomie, travail en équipe</p>
+                    <p>Agile Scrum, maquettage Figma, autonomie, communication avec l'équipe</p>
                 </div>
             </div>
+
+            <h2>Lien avec les compétences du BUT</h2>
+            <ul>
+                <li><strong>AC31.01, choisir et implémenter les architectures adaptées :</strong> développement du
+                    portail dans l'architecture MVC du projet, avec connexion à Itzmi et à la base PostgreSQL
+                </li>
+                <li><strong>AC31.02, faire évoluer une application existante :</strong> prise en main du code et de
+                    l'organisation existants pour y ajouter de nouvelles fonctionnalités
+                </li>
+                <li><strong>AC31.03, intégrer des solutions dans un environnement de production :</strong> intégration
+                    du portail dans la chaîne Itzmi, Clark et Ansible, et validation des playbooks en préproduction AD2P
+                </li>
+                <li><strong>AC32.02, analyser le comportement d'un code existant :</strong> analyse des logs d'exécution
+                    Ansible pour identifier les erreurs, et amélioration de leur lisibilité
+                </li>
+                <li><strong>AC36.04, accompagner le management de projet :</strong> méthode Scrum, points quotidiens et
+                    démonstrations régulières
+                </li>
+            </ul>
+
+            <!-- ============ BILAN ============ -->
+            <h2>Ce que ce stage m'a apporté</h2>
+            <ul>
+                <li><strong>Sur le plan technique :</strong> le développement web s'est enrichi d'une vision plus large
+                    de la chaîne de déploiement, de l'interface jusqu'à l'automatisation des infrastructures.
+                </li>
+                <li><strong>Sur le plan professionnel :</strong> j'ai découvert le fonctionnement d'une grande
+                    entreprise (flex office, télétravail, règles de confidentialité) et j'ai appris à travailler en
+                    autonomie tout en rendant compte chaque jour de mon avancement.
+                </li>
+                <li><strong>Sur le plan personnel :</strong> j'ai gagné en confiance et en force de proposition, en
+                    particulier en allant au-delà de ma mission initiale.
+                </li>
+                <li><strong>Pour mon projet :</strong> ce stage a confirmé mon intérêt pour le développement logiciel et
+                    l'automatisation. En travaillant avec Ansible et sur l'administration des postes, j'ai découvert que
+                    l'informatique allait bien au-delà des sites web. C'est ce qui me donne envie de poursuivre en école
+                    d'ingénieurs, pour apprendre à concevoir des logiciels et à travailler sur les réseaux.
+                </li>
+            </ul>
 
             <div class="project-links">
                 <a href="../index.html#projects" class="btn">Retour aux projets</a>
