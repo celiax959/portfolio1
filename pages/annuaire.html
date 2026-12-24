@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annuaire en ligne - Célia Popelin</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../ressources/img/c.jpg">
+    <link rel="stylesheet" href="../ressources/css/style.css">
+
+</head>
+<body>
+<header>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="../index.html">Célia Popelin</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html#about">À propos</a></li>
+                <li><a href="../index.html#parcours">Parcours</a></li>
+                <li><a href="../index.html#projects">Projets</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+                <li><a href="../ressources/fichier/CV_POPELIN_CELIA.pdf" download> Télécharger mon CV</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="project-detail">
+    <section class="project-header">
+        <div class="container">
+            <h1>Annuaire en ligne</h1>
+            <p>Application web Symfony de gestion de profils utilisateurs, avec administration et signalements</p>
+        </div>
+    </section>
+
+    <section class="project-content-detail">
+        <div class="container">
+
+            <h2>Description du projet</h2>
+            <p>Projet réalisé en BUT 3 (semestre 5) dans le cadre de la ressource R5.A.05 « Programmation avancée Web ». Par groupe de 3, nous devions développer un <strong>annuaire en ligne</strong> en rendu côté serveur avec Symfony et Twig. Chaque utilisateur peut s'inscrire, compléter son profil et choisir qui peut le consulter.</p>
+            <p>Le projet devait respecter plusieurs contraintes :</p>
+            <ul>
+                <li>utiliser les méthodes vues en TD ;</li>
+                <li>avoir une architecture propre : contrôleurs légers, logique placée dans des services, pas de duplication de code ;</li>
+                <li>écrire le JavaScript uniquement avec Stimulus, sans framework comme React ;</li>
+                <li>valider les données côté serveur et côté client ;</li>
+                <li>déployer l'application sur le serveur webinfo de l'IUT.</li>
+            </ul>
+
+            <h2>Fonctionnalités principales</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Inscription vérifiée</h3>
+                    <p>Unicité du login et de l'e-mail vérifiée en temps réel par requête asynchrone, mot de passe haché</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Visibilité du profil</h3>
+                    <p>Profil public (listé dans l'annuaire), non répertorié (accessible par lien) ou privé</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Code de profil unique</h3>
+                    <p>Code de 12 caractères régénérable, avec accès au profil en page web ou en JSON</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Suivi des modifications</h3>
+                    <p>Date de dernière modification mise à jour automatiquement à chaque changement du profil</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Signalements</h3>
+                    <p>Un utilisateur connecté peut signaler un profil avec un commentaire</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Mode maintenance</h3>
+                    <p>Activable par configuration, il redirige toutes les pages vers un message de maintenance</p>
+                </div>
+            </div>
+
+            <h2>Rôles et permissions</h2>
+            <div class="roles-grid">
+                <div class="role-card">
+                    <h3>Visiteur</h3>
+                    <ul>
+                        <li>Consulte l'annuaire des profils publics</li>
+                        <li>Accède à un profil par son code (sauf profil privé)</li>
+                    </ul>
+                </div>
+                <div class="role-card">
+                    <h3>Utilisateur</h3>
+                    <ul>
+                        <li>Crée et modifie son profil, et choisit sa visibilité</li>
+                        <li>Régénère son code de profil</li>
+                        <li>Signale d'autres profils</li>
+                        <li>Supprime son propre compte</li>
+                    </ul>
+                </div>
+                <div class="role-card">
+                    <h3>Administrateur</h3>
+                    <ul>
+                        <li>Voit aussi les profils non répertoriés et privés</li>
+                        <li>Consulte la dernière connexion des utilisateurs</li>
+                        <li>Supprime des comptes (sauf ceux des autres admins)</li>
+                        <li>Gère et supprime les signalements</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>Technologies utilisées</h2>
+            <div class="technologies-used">
+                <div class="tech-item">
+                    <span class="tech-icon">🖥️</span>
+                    <div>
+                        <strong>Backend</strong>
+                        <p>PHP, Symfony, Doctrine (ORM)</p>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">🎨</span>
+                    <div>
+                        <strong>Frontend</strong>
+                        <p>Twig, Stimulus, framework CSS utilisé : Tailwind</p>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">🗄️</span>
+                    <div>
+                        <strong>Base de données</strong>
+                        <p>MySQL</p>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">⚙️</span>
+                    <div>
+                        <strong>Outils</strong>
+                        <p>GitLab, commandes Symfony, déploiement sur le serveur webinfo de l'IUT avec un CI/CD</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Défis techniques relevés</h2>
+            <ul>
+                <li><strong>Une architecture propre :</strong> garder des contrôleurs légers en plaçant la logique dans des services, sans dupliquer de code</li>
+                <li><strong>Des vérifications en temps réel :</strong> contrôler l'unicité du login et de l'e-mail pendant la saisie, avec Stimulus et une route qui renvoie du JSON</li>
+                <li><strong>Des droits d'accès précis :</strong> chaque page doit respecter la visibilité du profil (public, non répertorié, privé) et le rôle de l'utilisateur</li>
+                <li><strong>La mise à jour automatique de la date de modification :</strong> la gérer avec les événements de cycle de vie de Doctrine plutôt qu'à la main dans chaque contrôleur</li>
+            </ul>
+
+            <h2>Compétences développées</h2>
+            <div class="skills-developed">
+                <div class="skill-category">
+                    <h3>Technique</h3>
+                    <p>Symfony, Twig, Doctrine, sécurité (authentification, rôles, hachage), requêtes asynchrones et API JSON</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Qualité</h3>
+                    <p>Architecture en services, validation des données côté serveur et côté client, déploiement</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Collaboration</h3>
+                    <p>Travail en équipe de 3, Git, répartition des tâches, préparation d'un entretien individuel sur tout le projet</p>
+                </div>
+            </div>
+
+            <h2>Lien avec les compétences du BUT</h2>
+            <ul>
+                <li><strong>AC31.01, choisir et implémenter les architectures adaptées :</strong> architecture Symfony organisée en contrôleurs, services, entités et templates</li>
+                <li><strong>AC31.03, intégrer des solutions dans un environnement de production :</strong> déploiement de l'application sur le serveur webinfo de l'IUT</li>
+                <li><strong>CE1.04, qualité du code et documentation :</strong> pas de duplication, README avec un mini-manuel d'utilisation</li>
+                <li><strong>CE6.03, contraintes juridiques :</strong> l'utilisateur garde la maîtrise de ses données personnelles (visibilité du profil, suppression de son compte)</li>
+            </ul>
+
+            <h2>Aperçu du projet</h2>
+            <div class="project-screenshots">
+                <figure class="trace">
+                    <img src="../ressources/img/connecté.png" alt="Liste des profils de l'annuaire" loading="lazy">
+                    <figcaption><strong>L'annuaire vu par un utilisateur connecté.</strong> Les profils affichés
+                        dépendent du rôle de la personne connectée et de la visibilité choisie par chaque
+                        utilisateur. Ces droits sont vérifiés côté serveur, dans les contrôleurs et services
+                        Symfony.
+                        <span class="trace-competence">Compétences : AC31.01</span></figcaption>
+                </figure>
+                <figure class="trace">
+                    <img src="../ressources/img/public-profil.png" alt="Liste des profils publics" loading="lazy">
+                    <figcaption><strong>La liste des profils publics.</strong> C'est ce que voit un visiteur : seuls
+                        les profils publics y apparaissent, les profils non répertoriés et privés sont filtrés.
+                        Chaque utilisateur garde ainsi la maîtrise de ses données personnelles.
+                        <span class="trace-competence">Compétences : CE6.03</span></figcaption>
+                </figure>
+                <figure class="trace">
+                    <img src="../ressources/img/profil.png" alt="Page personnelle" loading="lazy">
+                    <figcaption><strong>La page personnelle.</strong> L'utilisateur y modifie son profil, choisit sa
+                        visibilité et peut régénérer son code de profil. La date de dernière modification est mise à
+                        jour automatiquement par les événements de cycle de vie de Doctrine.
+                        <span class="trace-competence">Compétences : AC31.01 · CE1.04</span></figcaption>
+                </figure>
+            </div>
+
+            <div class="project-links">
+                <a href="../index.html#projects" class="btn">Retour aux projets</a>
+                <a href="https://webinfo.iutmontp.univ-montp2.fr/~lebalchm/annuaire-clavelt-popelinc-lebalchm-master/public/" target="_blank" class="btn btn-secondary">Voir le site</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Célia Popelin - Tous droits réservés</p>
+        <ul class="social-links">
+            <li><a href="https://www.linkedin.com/in/c%C3%A9lia-popelin-b0a38b31a/" target="_blank">LinkedIn</a></li>
+            <li><a href="https://github.com/celiax959" target="_blank">GitHub </a></li>
+        </ul>
+    </div>
+</footer>
+</body>
+</html>
